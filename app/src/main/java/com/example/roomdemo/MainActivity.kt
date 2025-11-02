@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
@@ -214,5 +215,43 @@ class MainViewModelFactory(val application: Application) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return MainViewModel(application) as T
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun UIComponentsPreview() {
+    RoomDemoTheme {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            CustomTextField(
+                title = "Product Name",
+                textState = "",
+                onTextChange = {},
+                keyboardType = KeyboardType.Text
+            )
+            CustomTextField(
+                title = "Quantity",
+                textState = "",
+                onTextChange = {},
+                keyboardType = KeyboardType.Number
+            )
+
+            Row(
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Button(onClick = {}) { Text("Add") }
+                Button(onClick = {}) { Text("Search") }
+                Button(onClick = {}) { Text("Delete") }
+                Button(onClick = {}) { Text("Clear") }
+            }
+
+            TitleRow("ID", "Product", "Quantity")
+            ProductRow(1, "Notebook", 5)
+            ProductRow(2, "Router", 3)
+        }
     }
 }
